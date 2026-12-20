@@ -1,0 +1,2698 @@
+/* ==UserStyle==
+@name           twitter 2009 4 oldtwitter
+@namespace      github.com/Krieger999
+@version        1.1.2
+@description    The 2009 twitter.com look (logo on the sky, white page with a coloured sidebar, "What are you doing?") for the OldTwitter extension, with all twelve 2009 design themes. Based on "twitter 2013 4 oldtwitter" by melo.
+@author         melo (2013 base), 2009 conversion
+@issuereport    https://github.com/Krieger999/2009-twitter-for-OldTwitter/issues
+@var checkbox navalign "Use if navbar loading improperly" 0
+@var select t9theme "2009 design theme" {
+    "Theme 1 Classic clouds (default)*": "theme1",
+    "Theme 2 Sky blue": "theme2",
+    "Theme 3 Sand": "theme3",
+    "Theme 4  Teal": "theme4",
+    "Theme 5  Chocolate & lime": "theme5",
+    "Theme 6  Sea green": "theme6",
+    "Theme 7  Light grey": "theme7",
+    "Theme 8  Leather": "theme8",
+    "Theme 9  Midnight": "theme9",
+    "Theme 10  Purple": "theme10",
+    "Theme 11  Pink": "theme11",
+    "Theme 12  Mint & lemon": "theme12",
+    "No theme  keep your OldTwitter colours": "none"
+}
+@var checkbox t9colors "Use the theme's link, text and sidebar colours" 1
+@var select t9prompt "Status box question" {
+    "What are you doing? (until Nov 2009)*": "doing",
+    "What's happening? (from Nov 2009)": "happening"
+}
+@var checkbox t9words "2009 wording (update button, 'updates' count, 'Name' label)" 1
+@var checkbox t9light "Always use the light 2009 page (ignore OldTwitter dark mode)" 1
+@var checkbox t9handle "Show @username instead of display name on tweets" 0
+@var checkbox t9georgia "Georgia italic timestamps (early 2009)" 1
+@var checkbox t9dashed "Dashed lines between tweets (early 2009)" 1
+@var checkbox t9counter "Hide reply, retweet and favorite counts" 1
+@var checkbox t9hover "Only show Reply / Retweet / Favorite on hover" 1
+@var checkbox t9bm "Hide Bookmark button on tweets" 1
+@var checkbox t9views "Hide view counts on tweets" 1
+@var checkbox t9wtf "Hide 'Who to follow' (it arrived in 2010)" 1
+@var checkbox t9pop "Hide user hovercards" 0
+@var checkbox t9scroll "Infinite scrolling on home, search and profile pages (off = 'more' button like 2009; needs the companion userscript)" 0
+@var text t9logo "Logo image URL - keep the ' ' quotes" "'https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a1efe738-ef97-4fbe-ba8d-9cf639d6a3e7/dhwdjj1-6b7a699f-515d-4aef-bbd6-b1a05e4b5b99.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9hMWVmZTczOC1lZjk3LTRmYmUtYmE4ZC05Y2Y2MzlkNmEzZTcvZGh3ZGpqMS02YjdhNjk5Zi01MTVkLTRhZWYtYmJkNi1iMWEwNWU0YjViOTkucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.y9aFhQF5AbbCF9-Qxuy7o5vnDGhheFUREXHg52p7NVc'"
+@var range t9beak "Speech-bubble beak position" [50, 0, 210, 1, 'px']
+@preprocessor   stylus
+==/UserStyle== */
+
+@-moz-document domain("x.com"), domain("twitter.com") {
+    /* ================================================================
+       twitter 2009 4 oldtwitter based on "twitter 2013 4 oldtwitter" by melo
+       ================================================================ */
+       
+
+    /* ---------- palette & fonts ---------- */
+    #injected-body {
+        --t09-link: var(--link-color);
+        --t09-text: #333333;
+        --t09-fill: #DDEEF6;
+        --t09-border: #C0DEED;
+        --t09-bg: #C0DEED;
+        --t09-meta: #999999;
+        --t09-line: #EEEEEE;
+        --t09-font: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Verdana, Tahoma, sans-serif;
+        --t09-logo: url(t9logo);
+        --font: var(--t09-font);
+        --tweet-font: var(--t09-font);
+        --font-override: "JustBird", var(--t09-font);
+        if t9dashed {
+            --t09-line: #D2DADA;
+        }
+    }
+    if t9light {
+        #injected-body,
+        #injected-body.body-dark,
+        #injected-body.body-pitch-black {
+            --background-color: #ffffff !important;
+            --dark-background-color: #f7f7f7 !important;
+            --darker-background-color: #f2f2f2 !important;
+            --almost-black: var(--t09-text) !important;
+            --border: #dddddd !important;
+            --light-gray: #999999 !important;
+            --darker-gray: #777777 !important;
+            --lil-darker-gray: #777777 !important;
+            --default-text-color: #333333 !important;
+            --new-tweet-over: #ffffff !important;
+            --input-background: #ffffff !important;
+            --menu-bg: #ffffff !important;
+            --list-actions-bg: #f3f3f3 !important;
+            --active-message: #f5fafd !important;
+            color-scheme: light;
+        }
+    }
+
+    html body#injected-body {
+        if t9theme != none {
+            background-color: var(--t09-bg) !important;
+        }
+        font-family: var(--t09-font);
+        font-size: 12px;
+        color: var(--t09-text);
+    }
+    #injected-body a {
+        color: var(--t09-link);
+    }
+    #injected-body a:hover {
+        text-decoration: underline;
+    }
+    #injected-body ::-webkit-scrollbar-thumb {
+        background: #aaa;
+    }
+
+    /* ---------- loading screen ---------- */
+    #loading-box {
+        background-color: var(--t09-bg) !important;
+        background-image: var(--t09-bgimg, none);
+        background-repeat: var(--t09-repeat, no-repeat);
+        background-position: top left;
+    }
+    #loading-box-text:before {
+        content: "" !important;
+        display: inline-block;
+        width: 210px;
+        height: 49px;
+        margin: 0;
+        background: var(--t09-logo) no-repeat center / contain;
+    }
+    #loading-box-error {
+        color: #333 !important;
+        font-weight: bold;
+    }
+
+    /* ---------- header: logo left, links in a white box on the right ---------- */
+    #navbar {
+        position: absolute !important;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 75px;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        font-family: var(--t09-font);
+    }
+    #navbar-line {
+        display: none !important;
+    }
+    #navbar-container {
+        width: 820px;
+        max-width: none;
+        height: 75px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        position: relative;
+    }
+    #twitter-logo-div {
+        order: 0;
+        margin: 0;
+        bottom: auto;
+        top: 12px;
+        text-align: left;
+        flex: none;
+    }
+    #twitter-logo {
+        display: block;
+        width: 210px;
+        height: 49px;
+        padding: 0;
+        background: var(--t09-logo) no-repeat left center / contain;
+    }
+    #twitter-logo:before {
+        display: none !important;
+    }
+    /* header items: the logo, then one white box with
+       Home | Profile | Settings | Sign out (like 2009).
+       The account menu and the right-hand group are opened up
+       so their links can sit in that box in the 2009 order. */
+    #navbar,
+    #navbar-container {
+        overflow: visible !important;
+    }
+    #twitter-logo-div {
+        margin-right: auto !important;
+    }
+    #navbar #navbar-links,
+    #navbar #navbar-right,
+    #navbar #navbar-user,
+    #navbar #navbar-user-menu,
+    #navbar #navbar-user-menu[hidden],
+    #navbar #navbar-user-menu-links {
+        display: contents !important;
+    }
+    #navbar #navbar-user-avatar,
+    #navbar #navbar-tweet-button,
+    #navbar #navbar-user-menu hr,
+    #navbar #navbar-user-accounts,
+    #navbar #navbar-user-menu-username,
+    #navbar #navbar-user-menu-history,
+    #navbar #navbar-user-menu-unfollowers,
+    #navbar #navbar-user-menu-requests,
+    #navbar #navbar-user-menu-accounts,
+    #navbar #navbar-user-menu-newtwitter,
+    #navbar #navbar-user-menu-lists,
+    #navbar #navbar-user-menu-bookmarks,
+    #navbar #pin-profile,
+    #navbar #pin-bookmarks,
+    #navbar #pin-lists,
+    #navbar #pin-likes {
+        display: none !important;
+    }
+    #navbar #navbar-container #home,
+    #navbar #navbar-container #notifications,
+    #navbar #navbar-container #messages,
+    #navbar #navbar-container #navbar-user-menu-profile,
+    #navbar #navbar-container #navbar-user-menu-settings,
+    #navbar #navbar-container #navbar-user-menu-logout {
+        display: flex !important;
+        align-items: center;
+        position: relative;
+        top: 0 !important;
+        height: auto !important;
+        width: auto !important;
+        margin: 12px 0 0 !important;
+        padding: 6px 5px !important;
+        font: 13px/18px var(--t09-font) !important;
+        color: var(--t09-link) !important;
+        background: #fff !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        white-space: nowrap;
+        text-decoration: none;
+        transition: none !important;
+    }
+    #navbar #navbar-container #home:hover,
+    #navbar #navbar-container #notifications:hover,
+    #navbar #navbar-container #messages:hover,
+    #navbar #navbar-container #navbar-user-menu-profile:hover,
+    #navbar #navbar-container #navbar-user-menu-settings:hover,
+    #navbar #navbar-container #navbar-user-menu-logout:hover {
+        background: #fff !important;
+        color: var(--t09-link) !important;
+        text-decoration: underline !important;
+    }
+    #navbar #navbar-container a:before {
+        display: none !important;
+    }
+    /* 2009 order: Home | Profile | Find People | Settings | Help | Sign out.
+       Every slot has a fixed width so Find People and Help (which OldTwitter
+       only has further down the page) can be placed exactly over their slots. */
+    t9wHome = 50px
+    t9wProfile = 56px
+    t9wFind = 88px
+    t9wSettings = 64px
+    t9wHelp = 42px
+    t9wSignout = 66px
+    t9box = t9wHome + t9wProfile + t9wFind + t9wSettings + t9wHelp + t9wSignout
+    t9xFind = 820px - t9box + t9wHome + t9wProfile
+    t9xHelp = t9xFind + t9wFind + t9wSettings
+    #navbar #navbar-container #home,
+    #navbar #navbar-container #navbar-user-menu-profile,
+    #navbar #navbar-container #navbar-user-menu-settings,
+    #navbar #navbar-container #navbar-user-menu-logout {
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 6px 0 !important;
+        overflow: hidden;
+    }
+    #navbar #navbar-container #home {
+        order: 10;
+        width: t9wHome !important;
+        padding-left: 4px !important;
+        border-radius: 5px 0 0 5px !important;
+    }
+    #navbar #navbar-container #notifications {
+        order: 12;
+    }
+    #navbar #navbar-container #messages {
+        order: 14;
+    }
+    #navbar #navbar-container #navbar-user-menu-profile {
+        order: 20;
+        width: t9wProfile !important;
+    }
+    #navbar #navbar-container:before,
+    #navbar #navbar-container:after {
+        content: "";
+        display: block;
+        height: 30px;
+        margin-top: 12px;
+        background: #fff;
+        flex: none;
+    }
+    #navbar #navbar-container:before {
+        order: 30;
+        width: t9wFind;
+    }
+    #navbar #navbar-container #navbar-user-menu-settings {
+        order: 40;
+        width: t9wSettings !important;
+    }
+    #navbar #navbar-container:after {
+        order: 50;
+        width: t9wHelp;
+    }
+    #navbar #navbar-container #navbar-user-menu-logout {
+        order: 60;
+        width: t9wSignout !important;
+        padding-right: 4px !important;
+        border-radius: 0 5px 5px 0 !important;
+    }
+     if navalign {
+        #navbar-container {
+        left: 8px !important;
+    }
+        #profile-nav #profile-stats {
+        left: 589px !important; 
+     }
+    }
+    /* Find People = the "View all" link of Who to follow (/i/connect_people),
+       Help = the Help link of the hidden left footer. Both are lifted into the header. */
+    #injected-body #wtf {
+        position: static !important;
+    }
+    #injected-body #about-left {
+        display: block !important;
+        position: static !important;
+        height: 0 !important;
+        width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        overflow: hidden !important;
+        visibility: hidden !important;
+    }
+    #injected-body #about-left *,
+    #injected-body #wtf > * {
+        position: static;
+    }
+    #injected-body #wtf #wtf-viewall,
+    #injected-body #about-left a[href="https://support.twitter.com"] {
+        visibility: visible !important;
+        position: absolute !important;
+        z-index: 1000;
+        top: -63px !important;
+        height: 30px;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        margin: 0 !important;
+        padding: 0 !important;
+        font: 0/30px var(--t09-font) !important;
+        color: var(--t09-link) !important;
+        background: transparent !important;
+        border: 0 !important;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+    #injected-body #wtf #wtf-viewall:hover,
+    #injected-body #about-left a[href="https://support.twitter.com"]:hover {
+        text-decoration: underline !important;
+    }
+    #injected-body #wtf #wtf-viewall {
+        left: 560px;
+        width: t9wFind;
+    }
+    #injected-body #about-left a[href="https://support.twitter.com"] {
+        left: t9xHelp !important;
+        width: t9wHelp;
+    }
+    #injected-body #wtf #wtf-viewall:after,
+    #injected-body #about-left a[href="https://support.twitter.com"]:after {
+        font-size: 13px;
+        line-height: 30px;
+    }
+    #injected-body #wtf #wtf-viewall:after {
+        content: "Find People";
+    }
+    #injected-body #about-left a[href="https://support.twitter.com"]:after {
+        content: "Help";
+    }
+    #wtf #bulletpoint {
+        display: none;
+    }
+    #navbar #navbar-user-menu-profile > div {
+        display: inline !important;
+        font-size: 13px !important;
+        color: inherit !important;
+    }
+    #navbar #navbar-user-menu-profile > #navbar-user-menu-username {
+        display: none !important;
+    }
+    #navbar .nav-text {
+        display: inline !important;
+    }
+    #navbar-links .nav-count {
+        position: static !important;
+        order: 2;
+        margin: 0 0 0 4px !important;
+        padding: 0 4px !important;
+        border: 0 !important;
+        border-radius: 3px !important;
+        font-size: 10px !important;
+        line-height: 14px !important;
+        font-weight: bold;
+        background: var(--t09-link) !important;
+        color: #fff !important;
+        height: auto !important;
+        width: auto !important;
+    }
+    #navbar-links .nav-count[hidden] {
+        display: none !important;
+    }
+    if t9words {
+        #navbar #navbar-container #navbar-user-menu-logout {
+            font-size: 0 !important;
+        }
+        #navbar #navbar-container #navbar-user-menu-logout:after {
+            content: "Sign out";
+            font-size: 13px;
+        }
+    }
+
+    /* search: small square 2009 field with a magnifier button */
+    #navbar #search {
+        order: 0;
+        position: relative;
+        margin: 15px 8px 0 0;
+        height: 24px;
+        display: flex;
+    }
+    #search-input {
+        width: 160px !important;
+        height: 24px !important;
+        box-sizing: border-box;
+        padding: 2px 5px !important;
+        font: 12px var(--t09-font) !important;
+        color: #333 !important;
+        background: #fff !important;
+        border: 1px solid #aaa !important;
+        border-right: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.15) !important;
+        transition: none;
+    }
+    #search-input::placeholder {
+        color: #999 !important;
+    }
+    #navbar #search-icon {
+        position: static !important;
+        flex: none;
+        width: 26px !important;
+        height: 24px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1px solid #aaa !important;
+        border-radius: 0 3px 3px 0 !important;
+        background: linear-gradient(#ffffff, #dddddd) !important;
+        cursor: pointer;
+    }
+    #navbar #search-icon:before {
+        font-size: 12px !important;
+        color: #444 !important;
+        vertical-align: middle;
+    }
+    #navbar #search-results {
+        position: absolute !important;
+        top: 26px !important;
+        left: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-width: 186px;
+        z-index: 20;
+    }
+
+    /* ---------- the 2009 sidebar list: @Mentions, Direct Messages, Bookmarks, Lists, then Search ----------
+       These links live in the header, so they are lifted into the sidebar column.
+       Their place is fixed, so the "you" card on top of the sidebar has a fixed height. */
+    t9sideLeft = 581px
+    t9sideWidth = 239px
+    t9row = 26px
+    t9list = 4 * t9row + 46px
+    t9sidebarList(t9top) {
+        #navbar #navbar-container #notifications,
+        #navbar #navbar-container #messages,
+        #navbar #navbar-container #navbar-user-menu-bookmarks,
+        #navbar #navbar-container #navbar-user-menu-lists {
+            display: flex !important;
+            position: absolute !important;
+            left: t9sideLeft;
+            width: t9sideWidth !important;
+            height: t9row !important;
+            box-sizing: border-box;
+            margin: 0 !important;
+            padding: 0 14px !important;
+            font: 12px/26px var(--t09-font) !important;
+            color: var(--t09-link) !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            z-index: 6;
+        }
+        #navbar #navbar-container #notifications:hover,
+        #navbar #navbar-container #messages:hover,
+        #navbar #navbar-container #navbar-user-menu-bookmarks:hover,
+        #navbar #navbar-container #navbar-user-menu-lists:hover {
+            background: rgba(255,255,255,.35) !important;
+            text-decoration: underline !important;
+        }
+        #navbar #navbar-container #notifications.menu-active,
+        #navbar #navbar-container #messages.menu-active {
+            background: #fff !important;
+            color: #333 !important;
+            font-weight: bold !important;
+        }
+        #navbar #navbar-container #notifications {
+            top: t9top !important;
+        }
+        #navbar #navbar-container #messages {
+            top: t9top + t9row !important;
+        }
+        #navbar #navbar-container #navbar-user-menu-bookmarks {
+            top: t9top + 2 * t9row !important;
+        }
+        #navbar #navbar-container #navbar-user-menu-lists {
+            top: t9top + 3 * t9row !important;
+        }
+        #navbar #notifications .nav-text:after,
+        #navbar #messages .nav-text:after {
+            font-size: 12px;
+        }
+        #navbar-links .nav-count {
+            margin-left: auto !important;
+            background: transparent !important;
+            color: var(--t09-text) !important;
+            font-size: 12px !important;
+        }
+        #navbar #search {
+            position: absolute !important;
+            left: t9sideLeft + 14px;
+            top: t9top + 4 * t9row + 10px;
+            width: t9sideWidth - 28px;
+            margin: 0 !important;
+            z-index: 6;
+        }
+        #navbar #search-input {
+            flex: 1 1 auto;
+            width: auto !important;
+            min-width: 0;
+        }
+    }
+    body:has(#left-cell #user-div):not(:has(#profile-nav)) {
+        t9sidebarList(75px + 104px)
+        #left-cell #user-div {
+            height: 104px !important;
+            overflow: hidden;
+            margin-bottom: t9list !important;
+            position: relative;
+        }
+        #left-cell:after {
+            content: "";
+            position: absolute;
+            left: 580px;
+            right: 0;
+            top: 104px + t9list - 1px;
+            border-top: 1px solid var(--t09-border);
+        }
+    }
+    /* profile pages: the 2009 profile sidebar has no list or search box */
+    body:has(#profile-nav) #navbar #navbar-container #notifications,
+    body:has(#profile-nav) #navbar #navbar-container #messages,
+    body:has(#profile-nav) #navbar #navbar-container #navbar-user-menu-bookmarks,
+    body:has(#profile-nav) #navbar #navbar-container #navbar-user-menu-lists,
+    body:has(#profile-nav) #navbar #search {
+        display: none !important;
+    }
+    /* pages without the "you" card (search, notifications, lists): the list starts at the top */
+    body:has(#left-cell):not(:has(#left-cell #user-div)):not(:has(#profile-nav)) {
+        t9sidebarList(75px + 8px)
+        #left-cell {
+            padding-top: t9list + 8px !important;
+        }
+        #left-cell:after {
+            content: "";
+            position: absolute;
+            left: 580px;
+            right: 0;
+            top: t9list + 8px - 1px;
+            border-top: 1px solid var(--t09-border);
+        }
+    }
+    if t9words {
+        #navbar #notifications .nav-text,
+        #navbar #messages .nav-text {
+            font-size: 0 !important;
+        }
+        #navbar #notifications .nav-text:after,
+        #navbar #messages .nav-text:after {
+            font-size: 13px;
+        }
+        #navbar #notifications .nav-text:after {
+            content: "@Mentions";
+        }
+        #navbar #messages .nav-text:after {
+            content: "Direct Messages";
+        }
+    }
+
+    /* the speech-bubble beak under the logo */
+    #container:not(.app-columns-container):after,
+    main.container:after {
+        content: "";
+        position: absolute;
+        top: 75px - 9px;
+        left: t9beak - 9px;
+        border: 9px solid transparent;
+        border-top: 0;
+        border-bottom-color: #fff;
+        pointer-events: none;
+    }
+
+    /* dropdowns (search results, tweet menus) */
+    .dropdown-menu,
+    #search-results {
+        background: #fff !important;
+        border: 1px solid #bbb !important;
+        border-radius: 0 0 4px 4px !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,.2) !important;
+        padding: 3px 0 !important;
+        font-family: var(--t09-font);
+    }
+    .dropdown-menu span,
+    .dropdown-menu a,
+    #search-results a {
+        font-size: 12px !important;
+        padding: 3px 12px !important;
+        color: var(--t09-link) !important;
+    }
+    .dropdown-menu span:hover,
+    .dropdown-menu a:hover,
+    #search-results a:hover {
+        background: var(--t09-link) !important;
+        color: #fff !important;
+        text-decoration: none;
+    }
+    .dropdown-menu span:before,
+    .dropdown-menu a:before {
+        display: none !important;
+    }
+    .dropdown-menu hr {
+        margin: 3px 0 !important;
+        border: 0;
+        border-top: 1px solid #ddd;
+    }
+
+    /* ---------- page: one white box, sidebar column on the right ---------- */
+    #container:not(.app-columns-container),
+    main.container {
+        width: 820px !important;
+        max-width: none !important;
+        margin: 0 auto;
+        padding: 75px 0 20px;
+        position: relative;
+        box-sizing: border-box;
+    }
+    #content,
+    main.container > .content {
+        display: grid !important;
+        grid-template-columns: 1fr 240px;
+        grid-template-rows: auto 1fr;
+        grid-template-areas: "centercell leftcell" "centercell rightcell";
+        gap: 0;
+        width: 100%;
+        min-height: 400px;
+        position: relative;
+        padding-bottom: 46px;
+        box-sizing: border-box;
+    }
+    #center-cell {
+        grid-area: centercell;
+        position: relative !important;
+        top: 0 !important;
+        margin: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0;
+        padding: 18px 20px 20px;
+        background: #fff;
+        border-radius: 5px 0 0 5px;
+        box-sizing: border-box;
+        display: block !important;
+    }
+    #left-cell,
+    #right-cell {
+        position: static !important;
+        top: 0 !important;
+        margin: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        height: auto !important;
+        display: block !important;
+        background: var(--t09-fill);
+        border-left: 1px solid var(--t09-border);
+        box-sizing: border-box;
+        padding: 0 0 10px;
+        color: var(--t09-text);
+        font-size: 12px;
+    }
+    #left-cell {
+        grid-area: leftcell;
+        border-radius: 0 5px 0 0;
+        padding-bottom: 0;
+    }
+    #right-cell {
+        grid-area: rightcell;
+        border-radius: 0 0 5px 0;
+    }
+
+    /* sidebar sections: no boxes, just divider lines like 2009 */
+    #left-cell .box,
+    #right-cell .box {
+        background: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--t09-border) !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 12px 14px !important;
+        color: var(--t09-text);
+        text-shadow: none !important;
+        box-sizing: border-box;
+    }
+    #left-cell h1,
+    #right-cell h1,
+    #left-cell h2,
+    #right-cell h2 {
+        color: var(--t09-text);
+    }
+    /* "Trending topics": one run of links separated by commas, like late 2009 */
+    #trends > h1,
+    #wtf > h1 {
+        display: inline;
+        font-size: 12px;
+        font-weight: normal;
+        line-height: 1.4;
+        margin: 0;
+        color: var(--t09-text) !important;
+    }
+    if t9words {
+        #trends > h1 {
+            font-size: 0 !important;
+        }
+        #trends > h1:after {
+            content: "Trending topics";
+            font-size: 12px;
+        }
+    }
+    #trends br,
+    #wtf > br {
+        display: none;
+    }
+    #trends-refresh,
+    #trends-viewall,
+    #wtf-refresh,
+    #wtf-viewall,
+    #trends #bulletpoint,
+    #wtf #bulletpoint {
+        font-size: 10px;
+        color: var(--t09-link) !important;
+    }
+    #trends-refresh,
+    #wtf-refresh {
+        margin-left: 6px;
+    }
+    #trends-list {
+        margin-top: 5px;
+        line-height: 17px;
+        font-size: 12px;
+    }
+    #trends-list .trend {
+        display: inline !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: none !important;
+    }
+    #trends-list .trend b {
+        font-weight: normal !important;
+        font-size: 0;
+    }
+    #trends-list .trend:not(:last-child):after {
+        content: ", ";
+        color: var(--t09-text);
+    }
+    .trend-name,
+    .trend a {
+        display: inline !important;
+        font-size: 12px !important;
+        font-weight: normal !important;
+        color: var(--t09-link) !important;
+        white-space: normal !important;
+    }
+    .trend-name .hashflag {
+        display: none;
+    }
+    .trend-description,
+    .trend-category {
+        display: none !important;
+    }
+    #wtf-list {
+        margin-top: 6px;
+    }
+    #wtf .tweet-avatar,
+    .wtf-user .tweet-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 0 !important;
+    }
+    .wtf-user-name {
+        font-size: 12px !important;
+    }
+    .wtf-user-handle {
+        font-size: 11px !important;
+    }
+    if t9wtf {
+        #injected-body #wtf {
+            height: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            overflow: hidden !important;
+            visibility: hidden !important;
+        }
+    }
+    #timeline-type-right {
+        display: block !important;
+        width: calc(100% - 28px) !important;
+        max-width: none !important;
+        margin: 12px 14px 0 !important;
+        font: 11px var(--t09-font) !important;
+        border-radius: 0 !important;
+        border: 1px solid #aaa !important;
+        padding: 2px !important;
+        color: #333 !important;
+        background: #fff !important;
+    }
+    #timeline-type-center {
+        display: none !important;
+    }
+
+    /* footer: "(c) 2009 Twitter  About Us  Contact ..." */
+    #about-right {
+        position: absolute !important;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0 !important;
+        padding: 7px 20px !important;
+        background: #fff !important;
+        border: 0 !important;
+        border-radius: 5px !important;
+        text-align: center;
+        font-size: 11px;
+        line-height: 16px;
+        color: #333;
+        width: auto !important;
+        max-width: none !important;
+        box-sizing: border-box;
+        text-shadow: none !important;
+    }
+    #about-right br {
+        display: none;
+    }
+    #about-right > span,
+    #about-right .about-links {
+        display: inline;
+        margin: 0 4px;
+    }
+    #about-right .about-links a,
+    #about-right a {
+        color: var(--t09-link) !important;
+        margin: 0 3px;
+        font-size: 11px;
+    }
+    #about-right #donate-button {
+        position: static !important;
+    }
+    #about-right #twitter-copyright-right {
+        font-size: 0;
+    }
+    #about-right #twitter-copyright-right:after {
+        content: "\00a9  2009 Twitter";
+        font-size: 11px;
+        color: #333;
+    }
+
+    /* ---------- sidebar: you (avatar + name, then following / followers / updates) ---------- */
+    #left-cell #user-div {
+        padding: 14px 14px 12px !important;
+        box-sizing: border-box;
+    }
+    #user-banner {
+        display: none !important;
+    }
+    #user-data {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        column-gap: 8px;
+        align-items: center;
+    }
+    #user-avatar-link {
+        grid-row: 1;
+        grid-column: 1;
+    }
+    #user-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        display: block;
+    }
+    #user-info {
+        grid-row: 1;
+        grid-column: 2;
+        height: auto !important;
+        position: static !important;
+        margin: 0 !important;
+        min-width: 0;
+        overflow: hidden;
+    }
+    #user-name,
+    #user-handle {
+        position: static !important;
+        left: auto !important;
+        bottom: auto !important;
+        width: auto !important;
+        text-shadow: none !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+    #user-name {
+        font-size: 16px !important;
+        font-weight: bold;
+        color: var(--t09-text) !important;
+        line-height: 19px;
+    }
+    #user-handle {
+        font-size: 11px !important;
+        color: var(--t09-text) !important;
+        opacity: .7;
+        font-weight: normal;
+        line-height: 13px;
+    }
+    #user-stats {
+        align-items: flex-end;
+        grid-row: 2;
+        grid-column: 1 / -1;
+        display: flex !important;
+        gap: 14px;
+        width: 100%;
+        margin-top: 10px;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+    #user-stats > .user-stat-div,
+    #user-stats > #user-following-div,
+    #user-stats > #user-tweets-div {
+        display: flex !important;
+        flex-direction: column-reverse;
+        padding: 0 !important;
+        border: 0 !important;
+        text-decoration: none !important;
+        text-shadow: none !important;
+    }
+    #injected-body .user-stat-div > h1 {
+        font-size: 16px !important;
+        font-weight: normal;
+        color: var(--t09-text) !important;
+        margin: 0 !important;
+        line-height: 18px;
+    }
+    #injected-body .user-stat-div > h2 {
+        font-size: 11px !important;
+        color: var(--t09-link) !important;
+        text-transform: lowercase !important;
+        margin: 0 !important;
+        line-height: 13px;
+        font-weight: normal;
+    }
+    #user-stats > .user-stat-div:hover > h2 {
+        text-decoration: underline;
+    }
+    /* 2009 order: following  followers  updates */
+    #user-following-div {
+        order: 1;
+    }
+    #user-followers-div {
+        order: 2;
+    }
+    #user-tweets-div {
+        order: 3;
+        position: relative !important;
+        top: 2.6px !important;
+    }
+    if t9words {
+        #injected-body #user-tweets-div > h2 {
+            font-size: 0 !important;
+        }
+        #injected-body #user-tweets-div > h2:after {
+            content: "updates";
+            font-size: 11px;
+        }
+    }
+
+    /* ---------- generic boxes inside the white column ---------- */
+    #center-cell .box {
+        border-radius: 0;
+        border-color: #ddd;
+        box-shadow: none;
+    }
+    .center-text {
+        border-radius: 0 !important;
+        border: 1px solid #ddd !important;
+        font-size: 12px !important;
+        background: #f7f7f7 !important;
+        color: var(--t09-link) !important;
+    }
+    /* the 2009 "more" button under the timeline */
+    #injected-body #load-more,
+    #injected-body #notifications-more,
+    #injected-body #following-more,
+    #injected-body #followers-more,
+    #injected-body #followers_you_follow-more,
+    #injected-body #retweets-more,
+    #injected-body #retweets_with_comments-more,
+    #injected-body #likes-more,
+    #injected-body #t9-more,
+    #injected-body .show-more-button {
+        display: block;
+        margin: 12px 0 4px !important;
+        padding: 9px 0 !important;
+        width: auto !important;
+        box-sizing: border-box;
+        text-align: center;
+        font: bold 14px/18px var(--t09-font) !important;
+        color: #333 !important;
+        text-shadow: 0 1px 0 #fff;
+        background: linear-gradient(#ffffff, #e6e6e6) !important;
+        border: 1px solid #c8c8c8 !important;
+        border-bottom-color: #aaaaaa !important;
+        border-radius: 5px !important;
+        box-shadow: none !important;
+        cursor: pointer;
+    }
+    #injected-body #load-more:hover,
+    #injected-body #notifications-more:hover,
+    #injected-body #following-more:hover,
+    #injected-body #followers-more:hover,
+    #injected-body #followers_you_follow-more:hover,
+    #injected-body #retweets-more:hover,
+    #injected-body #retweets_with_comments-more:hover,
+    #injected-body #likes-more:hover,
+    #injected-body #t9-more:hover,
+    #injected-body .show-more-button:hover {
+        background: linear-gradient(#ffffff, #d6d6d6) !important;
+        border-color: #999999 !important;
+        text-decoration: none !important;
+    }
+    #injected-body #load-more:active,
+    #injected-body #notifications-more:active,
+    #injected-body #t9-more:active,
+    #injected-body .show-more-button:active {
+        background: #dddddd !important;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.2) !important;
+    }
+    #injected-body #load-more[hidden],
+    #injected-body #notifications-more[hidden],
+    #injected-body #following-more[hidden],
+    #injected-body #followers-more[hidden],
+    #injected-body #followers_you_follow-more[hidden],
+    #injected-body #retweets-more[hidden],
+    #injected-body #retweets_with_comments-more[hidden],
+    #injected-body #likes-more[hidden] {
+        display: none !important;
+    }
+
+    /* the "more" button the companion userscript adds on search and profile pages */
+    #injected-body #timeline[hidden] + #t9-more,
+    #injected-body #timeline:empty + #t9-more {
+        display: none !important;
+    }
+    #injected-body #t9-more.t9-loading {
+        color: #999999 !important;
+        cursor: default;
+    }
+    if not t9scroll {
+        /* tells the companion userscript that infinite scrolling is off */
+        #injected-body {
+            --t9-scroll: off;
+        }
+    }
+    #new-tweets {
+        background: #fffde8 !important;
+        border: 1px solid #f0e6a0 !important;
+        color: #333 !important;
+        margin: 0 0 8px !important;
+    }
+
+    /* ---------- "What are you doing?" box ---------- */
+    #new-tweet-container {
+        width: auto !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+        margin-bottom: 6px;
+    }
+    #new-tweet {
+        position: relative;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 0 6px !important;
+    }
+    #new-tweet:before {
+        display: block;
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: normal;
+        color: #333;
+        margin-bottom: 4px;
+        if t9prompt == doing {
+            content: "What are you doing?";
+        }
+        if t9prompt == happening {
+            content: "What's happening?";
+        }
+    }
+    #new-tweet-avatar {
+        display: none !important;
+    }
+    #new-tweet #new-tweet-char,
+    #new-tweet #new-tweet-char[hidden] {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0 !important;
+        width: auto !important;
+        font: 24px Georgia, serif !important;
+        color: #cccccc !important;
+        line-height: 26px;
+        text-align: right;
+    }
+    #new-tweet-text {
+        display: block !important;
+        width: 100% !important;
+        min-height: 46px;
+        box-sizing: border-box;
+        padding: 5px !important;
+        font: 14px/18px var(--t09-font) !important;
+        color: #333 !important;
+        background: #fff !important;
+        border: 1px solid #aaaaaa !important;
+        border-radius: 0 !important;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.1) !important;
+        resize: vertical !important;
+    }
+    #new-tweet-text:focus {
+        border-color: #777 !important;
+        outline: 0;
+    }
+    #new-tweet-text::placeholder {
+        color: transparent !important;
+    }
+    #new-tweet-media-div {
+        position: static !important;
+        float: left;
+        margin-top: 6px;
+        display: flex;
+        gap: 4px;
+    }
+    #injected-body #new-tweet-media-div > span {
+        position: relative !important;
+        right: auto !important;
+        top: auto !important;
+        padding: 2px 7px !important;
+    }
+    #injected-body #new-tweet-media-div > span:before,
+    #injected-body #new-tweet-focused > span:before {
+        font-size: 14px !important;
+        vertical-align: middle;
+    }
+    #new-tweet-focused {
+        clear: none;
+    }
+    #new-tweet-focused > span {
+        position: static !important;
+        float: left;
+        margin: 6px 0 0 4px;
+    }
+    #new-tweet-button {
+        float: right !important;
+        position: static !important;
+        left: 0 !important;
+        margin: 6px 0 0 !important;
+    }
+    #new-tweet #new-tweet-focused[hidden] {
+        display: block !important;
+    }
+    #new-tweet #new-tweet-focused[hidden] > *:not(#new-tweet-button) {
+        display: none !important;
+    }
+    #injected-body #new-tweet:not(:focus-within) #new-tweet-button,
+    #injected-body #new-tweet:not(:focus-within) #new-tweet-button:hover {
+        color: #bbbbbb !important;
+        text-shadow: none !important;
+        background: linear-gradient(#ffffff, #f0f0f0) !important;
+        border-color: #dddddd !important;
+        border-bottom-color: #cccccc !important;
+        cursor: text;
+    }
+    #new-tweet-button:before {
+        display: none !important;
+    }
+    if t9words {
+        #new-tweet-button {
+            font-size: 0 !important;
+        }
+        #new-tweet-button:after {
+            content: "update";
+            font-size: 14px;
+        }
+    }
+    #new-tweet:after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+    /* ---------- 2009 buttons ---------- */
+    #injected-body .nice-button,
+    #injected-body .nice-red-button,
+    #injected-body #new-tweet-button,
+    #injected-body .new-tweet-button,
+    #injected-body .navbar-new-tweet-button,
+    #injected-body .message-new-send,
+    #injected-body .inbox-new,
+    #injected-body #new-tweet-media-div > span,
+    #injected-body #new-tweet-focused > span,
+    #injected-body .new-tweet-media-div > span,
+    #injected-body .navbar-new-tweet-media-div > span,
+    #injected-body #navbar-new-tweet-poll-btn,
+    #injected-body #navbar-new-tweet-emoji-btn,
+    #injected-body #profile-settings {
+        font-family: var(--t09-font) !important;
+        font-size: 12px;
+        line-height: 16px;
+        color: #333 !important;
+        text-shadow: 0 1px 0 #fff;
+        background: linear-gradient(#ffffff, #dddddd) !important;
+        border: 1px solid #aaaaaa !important;
+        border-bottom-color: #888888 !important;
+        border-radius: 4px !important;
+        box-shadow: none !important;
+        padding: 4px 10px !important;
+        height: auto;
+        min-height: 0;
+        cursor: pointer;
+        filter: none !important;
+    }
+    #injected-body #new-tweet-button {
+        font-size: 14px;
+        padding: 4px 16px !important;
+    }
+    #injected-body .nice-button:hover:not([disabled]),
+    #injected-body #new-tweet-button:hover:not([disabled]),
+    #injected-body .new-tweet-button:hover,
+    #injected-body .navbar-new-tweet-button:hover,
+    #injected-body .message-new-send:hover,
+    #injected-body #profile-settings:hover,
+    #injected-body #new-tweet-media-div > span:hover,
+    #injected-body #new-tweet-focused > span:hover {
+        background: linear-gradient(#ffffff, #cccccc) !important;
+        border-color: #888888 !important;
+    }
+    #injected-body .nice-button:active,
+    #injected-body #new-tweet-button:active {
+        background: #dddddd !important;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.2) !important;
+    }
+    #injected-body .nice-button[disabled],
+    #injected-body #new-tweet-button[disabled] {
+        color: #999 !important;
+        opacity: 1;
+        cursor: default;
+    }
+    #injected-body .nice-button:before {
+        color: #555 !important;
+    }
+    #injected-body .nice-button.following,
+    #injected-body .nice-button.follow {
+        min-width: 0;
+    }
+    #injected-body .nice-red-button,
+    #injected-body .nice-button.decline {
+        color: #a00 !important;
+    }
+    #injected-body #new-tweet-media-div > span:before,
+    #injected-body #new-tweet-focused > span:before {
+        color: #666 !important;
+        top: 0 !important;
+    }
+
+    /* inputs */
+    #injected-body input:not([type="checkbox"]):not([type="radio"]):not(#search-input),
+    #injected-body textarea:not(#new-tweet-text),
+    #injected-body select {
+        border: 1px solid #aaaaaa;
+        border-radius: 0;
+        font-family: var(--t09-font);
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+        background-color: #fff;
+        color: #333;
+    }
+    #injected-body input:focus,
+    #injected-body textarea:focus {
+        border-color: #777 !important;
+        outline: 0;
+    }
+
+    /* ---------- tweets ---------- */
+    #timeline,
+    #notifications-div,
+    #list-div,
+    #bookmarks,
+    #unfollows,
+    #itl,
+    #retweets,
+    #retweets_with_comments,
+    #likes,
+    #followers-list,
+    #following-list,
+    #followers_you_follow-list,
+    #lists-list {
+        width: 100% !important;
+        max-width: none !important;
+        box-sizing: border-box;
+    }
+    #timeline {
+        margin: 0 0 10px;
+        border-top: 1px solid var(--t09-line);
+    }
+    #injected-body .tweet {
+        background: #fff !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--t09-line) !important;
+        border-radius: 0 !important;
+        padding: 10px 6px 8px 0 !important;
+        min-height: 50px;
+        width: auto !important;
+        font-family: var(--t09-font);
+        if t9dashed {
+            border-bottom-style: dashed !important;
+        }
+    }
+    #injected-body .tweet:hover:not(.tweet-main) {
+        background: #f7f7f7 !important;
+    }
+    #injected-body .tweet:not(.tweet-view):last-child {
+        border-radius: 0 !important;
+    }
+    .tweet-avatar-link {
+        margin-right: 10px !important;
+    }
+    #injected-body .tweet-avatar {
+        width: 48px !important;
+        height: 48px !important;
+        border-radius: 0 !important;
+        object-fit: cover;
+    }
+    #injected-body .tweet-avatar-quote {
+        border-radius: 0 !important;
+    }
+    .tweet-body,
+    .tweet.tweet-main .tweet-body {
+        min-width: 0 !important;
+        overflow: hidden;
+    }
+    .tweet-header-info {
+        bottom: 0 !important;
+    }
+    #injected-body .tweet .tweet-header-name,
+    #injected-body .tweet .tweet-header-name:not(:hover) {
+        color: var(--t09-link) !important;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    #injected-body .tweet .tweet-header-handle {
+        color: var(--t09-meta) !important;
+        font-size: 11px;
+        opacity: 1;
+    }
+    if t9handle {
+        #injected-body .tweet:not(.tweet-main) .tweet-header-name {
+            display: none !important;
+        }
+        #injected-body .tweet:not(.tweet-main) .tweet-header-handle {
+            color: var(--t09-link) !important;
+            font-size: 13px;
+            font-weight: bold;
+        }
+    }
+    #injected-body .tweet .tweet-time {
+        bottom: 0;
+        color: var(--t09-meta) !important;
+        font-size: 11px;
+        opacity: 1;
+        if t9georgia {
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+    }
+    #injected-body .tweet .tweet-time:before {
+        content: "\00b7";
+        margin: 0 3px;
+    }
+    #injected-body .tweet .tweet-time:hover {
+        color: var(--t09-link) !important;
+    }
+    .tweet-top {
+        margin-left: 58px !important;
+        font-size: 11px !important;
+        color: var(--t09-meta) !important;
+    }
+    .tweet-top-icon {
+        font-size: 11px !important;
+        color: var(--t09-meta) !important;
+    }
+    #injected-body .tweet-body-text,
+    #injected-body .tweet-body-text-short,
+    #injected-body .tweet-body-text-long {
+        font-family: var(--t09-font) !important;
+        font-size: 14px !important;
+        line-height: 18px !important;
+        font-weight: normal !important;
+        letter-spacing: 0 !important;
+        color: var(--t09-text);
+    }
+    #injected-body .tweet-body-text a {
+        color: var(--t09-link) !important;
+    }
+    .tweet-reply-to {
+        font-size: 11px;
+        color: var(--t09-meta);
+    }
+    .tweet .tweet-media-element {
+        border-radius: 0 !important;
+        border: 1px solid #ddd !important;
+    }
+    .tweet .tweet-media {
+        max-width: 100%;
+    }
+    .tweet-body-quote {
+        border-radius: 0 !important;
+        border: 1px solid #ddd !important;
+        margin: 8px 0 !important;
+        right: 0 !important;
+    }
+    .tweet-card .tweet-card-link,
+    .tweet-card .box {
+        border-radius: 0 !important;
+    }
+
+    /* the big single-tweet (permalink) view */
+    #injected-body .tweet.tweet-main {
+        padding: 16px 6px 12px 0 !important;
+    }
+    #injected-body .tweet-main .tweet-body-text-short,
+    #injected-body .tweet-main .tweet-body-text-long,
+    #injected-body .tweet-main .tweet-body-text span {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 22px !important;
+        line-height: 28px !important;
+    }
+    #injected-body .tweet-main .tweet-header-name {
+        font-size: 16px !important;
+    }
+    .tweet-date {
+        font-size: 11px;
+        color: var(--t09-meta);
+        if t9georgia {
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+    }
+    .tweet-footer {
+        border-color: var(--t09-line) !important;
+    }
+    .tweet-footer-stat-count {
+        color: #333 !important;
+        font-weight: bold;
+    }
+    .tweet-footer-stat-text {
+        color: var(--t09-meta) !important;
+        font-size: 11px;
+    }
+    .tweet-footer-favorites-img {
+        border-radius: 0 !important;
+    }
+    .tweet.tweet-replying,
+    .tweet-tombstone {
+        background: #fafafa !important;
+    }
+
+    /* actions: small grey links that show up on hover */
+    .tweet-interact {
+        margin-top: 4px !important;
+        line-height: 16px;
+    }
+    #injected-body .tweet-interact > .tweet-button {
+        color: var(--t09-meta) !important;
+        font-size: 11px !important;
+        font-weight: normal !important;
+        margin-right: 12px !important;
+        top: 0 !important;
+    }
+    #injected-body .tweet-interact > .tweet-button:before {
+        font-size: 13px !important;
+        color: #bbbbbb !important;
+        margin-right: 3px !important;
+        min-width: 0 !important;
+    }
+    #injected-body .tweet-interact > .tweet-button:hover {
+        color: var(--t09-link) !important;
+        text-decoration: underline;
+    }
+    #injected-body .tweet-interact > .tweet-button:hover:before {
+        color: var(--t09-link) !important;
+    }
+    #injected-body .tweet-interact > .tweet-interact-favorited,
+    #injected-body .tweet-interact > .tweet-interact-favorited:before {
+        color: #e8b10f !important;
+    }
+    #injected-body .tweet-interact > .tweet-interact-retweeted,
+    #injected-body .tweet-interact > .tweet-interact-retweeted:before {
+        color: #5c913b !important;
+    }
+    if t9counter {
+        #injected-body .tweet-interact > .tweet-interact-reply,
+        #injected-body .tweet-interact > .tweet-interact-retweet,
+        #injected-body .tweet-interact > .tweet-interact-favorite {
+            font-size: 0 !important;
+        }
+        #injected-body .tweet-interact > .tweet-interact-reply:after,
+        #injected-body .tweet-interact > .tweet-interact-retweet:after,
+        #injected-body .tweet-interact > .tweet-interact-favorite:after {
+            font-size: 11px;
+        }
+        #injected-body .tweet-interact > .tweet-interact-reply:after {
+            content: "Reply";
+        }
+        #injected-body .tweet-interact > .tweet-interact-retweet:after {
+            content: "Retweet";
+        }
+        #injected-body .tweet-interact > .tweet-interact-retweeted:after {
+            content: "Retweeted";
+        }
+        #injected-body .tweet-interact > .tweet-interact-favorite:after {
+            content: "Favorite";
+        }
+        #injected-body .tweet-interact > .tweet-interact-favorited:after {
+            content: "Favorited";
+        }
+    }
+    if t9hover {
+        #injected-body .tweet:not(.tweet-main) .tweet-interact {
+            visibility: hidden;
+        }
+        #injected-body .tweet:not(.tweet-main):hover .tweet-interact,
+        #injected-body .tweet:not(.tweet-main):focus-within .tweet-interact,
+        #injected-body .tweet:not(.tweet-main) .tweet-interact > .tweet-interact-favorited,
+        #injected-body .tweet:not(.tweet-main) .tweet-interact > .tweet-interact-retweeted,
+        #injected-body .tweet:not(.tweet-main) .tweet-interact .dropdown-menu {
+            visibility: visible;
+        }
+    }
+    if t9bm {
+        .tweet-interact-bookmark {
+            display: none !important;
+        }
+    }
+    if t9views {
+        .tweet-interact-views {
+            display: none !important;
+        }
+    }
+    .tweet-interact-more-menu.dropdown-menu,
+    .tweet-interact-retweet-menu.dropdown-menu {
+        visibility: visible;
+    }
+
+    /* ---------- hovercards (late 2009) ----------
+       OldTwitter draws the card inside a closed shadow root, so its insides
+       can't be restyled directly. The card's own colours come from variables
+       (set here), the banner is cut off, and a grey 2009 frame is drawn on top. */
+    if t9pop {
+        .user-preview {
+            display: none !important;
+        }
+    }
+    /* OldTwitter places the card from the link's position on screen but adds
+       window.screenY instead of the scroll amount, so on a scrolled page the card
+       lands too high or too low. Pinning it to the screen (fixed) makes that
+       number correct, and the shift up makes up for the banner that is cut off,
+       so the card starts just under the name you hover. Cards from the search
+       box are placed differently and are left alone. */
+    #injected-body .user-preview:not([style*="z-index: 10000"]) {
+        position: fixed !important;
+        translate: 0 -101px;
+    }
+    #injected-body .user-preview {
+        --background-color: #ffffff;
+        --darker-background-color: #dddddd;
+        --almost-black: var(--t09-link);
+        --darker-gray: #333333;
+        --lil-darker-gray: #888888;
+        --light-gray: #999999;
+        --border: #aaaaaa;
+        --link-color: var(--t09-link);
+        background: #fff !important;
+        border: 0 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        font-family: var(--t09-font) !important;
+        clip-path: inset(63px 0 0 0 round 6px);
+        overflow: visible;
+    }
+    /* hides the rest of the banner around the avatar */
+    #injected-body .user-preview:before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        top: 63px;
+        left: 0;
+        right: 0;
+        height: 37px;
+        pointer-events: none;
+        background-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff), linear-gradient(#fff, #fff);
+        background-position: 0 0, 0 12px, 61px 12px;
+        background-size: 100% 12px, 11px 25px, calc(100% - 61px) 25px;
+        background-repeat: no-repeat;
+    }
+    /* the thick grey 2009 frame */
+    #injected-body .user-preview:after {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: 63px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 5px solid rgba(0,0,0,.2);
+        border-radius: 6px;
+        pointer-events: none;
+    }
+
+    /* ---------- side-panel switches (notifications, search, lists) ---------- */
+    #notification-switches,
+    .search-switches,
+    .box.list-switches,
+    #left-cell .box.search-switches,
+    #left-cell #notification-switches,
+    #left-cell .box.list-switches,
+    #right-cell .box.list-switches {
+        padding: 6px 0 !important;
+    }
+    .notification-switch,
+    .search-switch,
+    .list-switch {
+        display: block;
+        padding: 6px 14px !important;
+        font-size: 12px !important;
+        color: var(--t09-link) !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    .notification-switch:hover,
+    .search-switch:hover,
+    .list-switch:hover {
+        background: rgba(255,255,255,.4) !important;
+    }
+    .notification-switch-active,
+    .search-switch-active,
+    .list-switch-active {
+        font-weight: bold;
+        color: var(--t09-text) !important;
+        background: #fff !important;
+    }
+    .notification-switch:before,
+    .search-switch:before,
+    .list-switch:before {
+        display: none !important;
+    }
+    #notification-switches > hr,
+    .search-switches > hr,
+    .box.list-switches > hr {
+        display: none;
+    }
+
+    /* ---------- search results page (2009 "Real-time results for ...") ---------- */
+    body:has(#left-cell .search-switches) {
+        #center-cell > h1.a11y-hidden {
+            position: static !important;
+            width: auto !important;
+            height: auto !important;
+            margin: 0 0 10px !important;
+            padding: 2px 140px 0 0 !important;
+            overflow: visible !important;
+            clip: auto !important;
+            clip-path: none !important;
+            white-space: normal !important;
+            font: normal 20px/26px var(--t09-font) !important;
+            color: #333 !important;
+        }
+        if t9words {
+            #center-cell > h1.a11y-hidden {
+                font-size: 0 !important;
+            }
+            #center-cell > h1.a11y-hidden:after {
+                content: "Real-time results";
+                font-size: 20px;
+            }
+        }
+        #timeline {
+            border-top: 0;
+        }
+        /* "Save this search" sits at the right of the heading */
+        #right-cell #save-search-right {
+            display: inline-flex !important;
+            align-items: center;
+            position: absolute !important;
+            top: 24px;
+            right: 260px;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: none !important;
+            border: 0 !important;
+            font: 12px/16px var(--t09-font) !important;
+            color: var(--t09-link) !important;
+            cursor: pointer;
+            z-index: 3;
+        }
+        #right-cell #save-search-right:before {
+            content: "+";
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            margin-right: 5px;
+            border-radius: 50%;
+            background: #4ba630;
+            color: #fff;
+            font: bold 13px/14px Arial, sans-serif;
+            text-align: center;
+        }
+        #right-cell #save-search-right:hover {
+            text-decoration: underline !important;
+        }
+        if t9words {
+            #right-cell #save-search-right {
+                font-size: 0 !important;
+            }
+            #right-cell #save-search-right:after {
+                content: "Save this search";
+                font-size: 12px;
+            }
+        }
+        #save-search-left {
+            display: none !important;
+        }
+        /* sidebar: Trending Topics first, as a list, then the search filters */
+        #left-cell {
+            display: flex !important;
+            flex-direction: column;
+        }
+        #left-cell #trends {
+            order: -1;
+        }
+        #trends > h1 {
+            display: block;
+            position: relative;
+            color: var(--t09-link) !important;
+            padding-bottom: 6px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--t09-border);
+        }
+        #trends > h1:before {
+            content: "";
+            position: absolute;
+            right: 2px;
+            top: 6px;
+            border: 4px solid transparent;
+            border-top: 5px solid var(--t09-text);
+            border-bottom: 0;
+            opacity: .5;
+        }
+        #trends-refresh,
+        #trends-viewall,
+        #trends #bulletpoint {
+            display: none !important;
+        }
+        #trends-list .trend {
+            display: block !important;
+            padding: 3px 0 !important;
+            font-size: 12px !important;
+            line-height: 16px !important;
+        }
+        #trends-list .trend:not(:last-child):after {
+            content: none;
+        }
+    }
+    if t9words {
+        body:has(#left-cell .search-switches) #trends > h1:after {
+            content: "Trending Topics";
+        }
+    }
+
+    /* page headings inside the white column */
+    #followers-list h1,
+    #following-list h1,
+    #followers_you_follow-list h1,
+    #lists-list h1:not(#create-list),
+    #bookmarks h1,
+    #unfollows h1,
+    #itl h1,
+    .list-top.nice-header,
+    #retweets .cool-header,
+    #likes .cool-header {
+        font-size: 20px !important;
+        font-weight: normal !important;
+        color: #333 !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--t09-line) !important;
+        border-radius: 0 !important;
+        padding: 0 0 8px !important;
+        margin: 0 0 4px !important;
+        width: auto !important;
+        left: 0 !important;
+    }
+    #followers-list,
+    #following-list,
+    #followers_you_follow-list,
+    #lists-list {
+        background: transparent !important;
+        border: 0 !important;
+        padding: 0 !important;
+    }
+    #followers-list .user-item,
+    #following-list .user-item,
+    #followers_you_follow-list .user-item,
+    #lists-list .list-item {
+        border-bottom: 1px solid var(--t09-line);
+        padding: 8px 0;
+    }
+    .user-item .tweet-avatar,
+    .following-item .tweet-avatar {
+        border-radius: 0 !important;
+    }
+    #notifications-div .notification,
+    .notification {
+        border: 0 !important;
+        border-bottom: 1px solid var(--t09-line) !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+    }
+    .notification:hover {
+        background: #f7f7f7 !important;
+    }
+    .notification-avatar-img {
+        border-radius: 0 !important;
+    }
+    #settings {
+        width: auto !important;
+        border: 0 !important;
+        padding: 0 !important;
+        font-size: 12px;
+    }
+    #settings h1,
+    #settings h2 {
+        color: #333;
+        font-weight: normal;
+    }
+
+    /* ---------- modals ---------- */
+    .modal {
+        background: rgba(0,0,0,.4) !important;
+    }
+    .modal-content {
+        border-radius: 6px !important;
+        border: 8px solid rgba(80,80,80,.6) !important;
+        background-clip: padding-box !important;
+        box-shadow: none !important;
+        font-family: var(--t09-font);
+    }
+    .modal-close {
+        border-radius: 0 !important;
+    }
+    .navbar-new-tweet-text,
+    .new-tweet-text {
+        border: 1px solid #aaa !important;
+        border-radius: 0 !important;
+        font: 14px/18px var(--t09-font) !important;
+    }
+    .message-element .message-body {
+        border-radius: 4px;
+        font-size: 12px;
+    }
+
+    /* ---------- profile pages (2009) ---------- */
+    t9pBio = 136px
+    t9pStats = 113px
+    t9pFriends = 132px
+    #profile-banner-sticky {
+        display: none !important;
+    }
+	#tweet-nav {
+        display: none;
+    }
+    #profile-nav {
+        position: absolute !important;
+        top: 75px !important;
+        bottom: auto !important;
+        left: calc(50% - 410px) !important;
+        right: auto !important;
+        width: 580px !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 18px 20px 0 !important;
+        box-sizing: border-box;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        z-index: 5;
+    }
+    #profile-nav > .container {
+        display: block !important;
+        height: auto !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: none !important;
+    }
+    #profile-nav > .container:before,
+    #profile-nav:after {
+        display: none !important;
+    }
+    #profile-nav .content {
+        display: block !important;
+        min-height: 0;
+        padding: 0;
+    }
+    #profile-nav-left-cell,
+    #profile-nav-center-cell {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        bottom: auto !important;
+        top: auto !important;
+    }
+    #nav-profile-info {
+        display: flex !important;
+        align-items: center;
+        opacity: 1 !important;
+        height: auto !important;
+        width: auto !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+    #nav-profile-avatar {
+        width: 73px !important;
+        height: 73px !important;
+        border-radius: 0 !important;
+        margin: 0 12px 0 0 !important;
+        border: 1px solid #cccccc;
+        padding: 1px;
+        background: #fff;
+    }
+    #nav-profile-info-text {
+        position: static !important;
+        bottom: auto !important;
+    }
+    #nav-profile-info-text br {
+        display: none;
+    }
+    #nav-profile-name,
+    #nav-profile-username {
+        font: bold 30px/36px "Helvetica Neue", Helvetica, Arial, var(--t09-font) !important;
+        color: var(--t09-text) !important;
+        letter-spacing: -0.5px;
+    }
+    #npu-a {
+        position: static !important;
+        bottom: auto !important;
+    }
+    if t9handle {
+        #nav-profile-info-text .pin-a {
+            display: none !important;
+        }
+    } else {
+        #npu-a {
+            display: none !important;
+        }
+    }
+    /* Follow / Message / Edit buttons under the avatar */
+    #profile-nav-right-cell {
+        position: absolute !important;
+        top: 18px + 77px + 8px !important;
+        left: 20px !important;
+        right: auto !important;
+        width: auto !important;
+        margin: 0 !important;
+    }
+    #profile-nav-buttons {
+        display: flex !important;
+        gap: 4px;
+        position: static !important;
+    }
+    #profile-nav-buttons .nice-button,
+    #profile-nav-buttons #profile-settings {
+        font-size: 11px !important;
+        padding: 2px 8px !important;
+    }
+    body:has(#profile-nav) main.container #center-cell {
+        padding-top: 18px + 77px + 8px + 26px + 18px !important;
+    }
+
+    /* the timeline: no avatars, the newest tweet big, time under the text */
+    body:has(#profile-nav) #timeline .tweet {
+        display: flex !important;
+        flex-direction: column;
+        padding: 12px 0 10px !important;
+        min-height: 0;
+    }
+    body:has(#profile-nav) #timeline .tweet > *,
+    body:has(#profile-nav) #timeline .tweet > .tweet-header > * {
+        order: 1;
+    }
+    body:has(#profile-nav) #timeline .tweet .tweet-time {
+        order: 2;
+        align-self: flex-start;
+        margin-top: 4px;
+    }
+    body:has(#profile-nav) #timeline .tweet .tweet-time:before {
+        content: none;
+    }
+    body:has(#profile-nav) #timeline .tweet-avatar-link {
+        display: none !important;
+    }
+    body:has(#profile-nav) #timeline .tweet:not(:has(> .tweet-top:not([hidden]))) > .tweet-header > .tweet-header-info {
+        display: none !important;
+    }
+    body:has(#profile-nav) #timeline .tweet-top {
+        margin-left: 0 !important;
+    }
+    body:has(#profile-nav) #timeline .tweet-body {
+        margin: 0 !important;
+    }
+    body#injected-body:has(#profile-nav) #timeline > .tweet:first-child .tweet-body-text,
+    body#injected-body:has(#profile-nav) #timeline > .tweet:first-child .tweet-body-text-short,
+    body#injected-body:has(#profile-nav) #timeline > .tweet:first-child .tweet-body-text-long {
+        font-size: 26px !important;
+        line-height: 32px !important;
+    }
+
+    /* sidebar 1: Name / Location / Web / Bio */
+    body:has(#profile-nav) #left-cell {
+        padding-top: 0 !important;
+    }
+    main.container #left-cell #profile-info {
+        display: none !important;
+    }
+    #injected-body #profile-info-text {
+        position: relative !important;
+        top: auto !important;
+        bottom: auto !important;
+        display: flex !important;
+        flex-direction: column;
+        height: t9pBio !important;
+        width: auto !important;
+        margin: 0 0 t9pStats !important;
+        padding: 12px 14px !important;
+        box-sizing: border-box;
+        background: transparent !important;
+        color: var(--t09-text) !important;
+        text-align: left !important;
+        border: 0 !important;
+        font: italic 12px/16px var(--t09-font);
+    }
+    #injected-body #profile-info-text:has(#profile-friends-following:not([hidden])) {
+        margin-bottom: t9pStats + t9pFriends !important;
+    }
+    #profile-info-text > * {
+        order: 9;
+    }
+    #profile-info-text > br,
+    #profile-info-text > .piu-a,
+    #profile-info-text > #tweet-to-bg,
+    #profile-info-text > #profile-media,
+    #injected-body #profile-info-text #profile-following-follower-mobile,
+    #injected-body #profile-info-text .profile-additional-thing.profile-additional-joined,
+    #injected-body #profile-info-text .profile-additional-thing.profile-additional-birth,
+    #injected-body #profile-info-text .profile-additional-thing.profile-additional-professional,
+    #injected-body #profile-info-text .profile-additional-thing.profile-additional-based-in {
+        display: none !important;
+    }
+    #profile-info-text > .pin-a {
+        order: 1;
+        text-decoration: none !important;
+        min-width: 0;
+    }
+    #profile-info-text > #profile-additional {
+        order: 2;
+        display: block !important;
+        margin: 0 !important;
+    }
+    #profile-info-text > #profile-bio {
+        order: 3;
+    }
+    #injected-body #profile-name {
+        font: italic 12px/16px var(--t09-font) !important;
+        color: var(--t09-text) !important;
+        text-shadow: none !important;
+        margin: 0 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    #injected-body #profile-name:before,
+    #injected-body #profile-bio:before,
+    #injected-body #profile-info-text .profile-additional-location:before,
+    #injected-body #profile-info-text .profile-additional-url:before {
+        display: inline !important;
+        font: bold italic 12px/16px var(--t09-font) !important;
+        color: var(--t09-text) !important;
+        width: auto !important;
+        margin: 0 4px 0 0 !important;
+        vertical-align: baseline !important;
+    }
+    #injected-body #profile-name:before {
+        content: "Name";
+    }
+    #injected-body #profile-info-text .profile-additional-location:before {
+        content: "Location" !important;
+    }
+    #injected-body #profile-info-text .profile-additional-url:before {
+        content: "Web" !important;
+    }
+    #injected-body #profile-bio:before {
+        content: "Bio";
+    }
+    #injected-body #profile-info-text .profile-additional-thing {
+        display: block !important;
+        font: italic 12px/16px var(--t09-font) !important;
+        color: var(--t09-text) !important;
+        text-shadow: none !important;
+        margin: 0 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    #injected-body #profile-info-text .profile-additional-thing a {
+        color: var(--t09-link) !important;
+    }
+    #injected-body #profile-bio {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden !important;
+        max-height: 48px !important;
+        margin: 0 !important;
+        font: italic 12px/16px var(--t09-font) !important;
+        color: var(--t09-text) !important;
+        text-shadow: none !important;
+    }
+    #injected-body #profile-bio a {
+        color: var(--t09-link) !important;
+    }
+    #injected-body #profile-info-text #follows-you {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        margin: 0 !important;
+        font: normal 9px/14px var(--t09-font) !important;
+        padding: 0 4px !important;
+        border-radius: 3px;
+        text-transform: uppercase;
+    }
+    #injected-body #profile-info-text #follows-you[hidden] {
+        display: none !important;
+    }
+
+    /* sidebar 2: following / followers, then Updates and Favorites rows */
+    #profile-nav #profile-stats {
+        position: absolute !important;
+        left: 581px;
+        top: t9pBio !important;
+        width: 239px !important;
+        height: t9pStats !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+        display: grid !important;
+        grid-template-columns: auto auto 1fr;
+        grid-template-rows: 50px 31px 31px;
+        border-top: 1px solid var(--t09-border);
+        font-style: normal;
+    }
+    #profile-nav #profile-stats > a {
+        display: flex !important;
+        position: static !important;
+        height: auto !important;
+        width: auto !important;
+        margin: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        text-decoration: none !important;
+        text-shadow: none !important;
+    }
+    #profile-nav #profile-stats > a[hidden],
+    #profile-nav #profile-stats > #profile-stat-media-link {
+        display: none !important;
+    }
+    /* following / followers: number above the word */
+    #profile-nav #profile-stat-following-link,
+    #profile-nav #profile-stat-followers-link {
+        grid-row: 1;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        padding: 10px 0 0 14px !important;
+    }
+    #profile-nav #profile-stat-following-link {
+        grid-column: 1;
+    }
+    #profile-nav #profile-stat-followers-link {
+        grid-column: 2;
+        padding-left: 20px !important;
+    }
+    #injected-body #profile-stat-following-link .profile-stat-value,
+    #injected-body #profile-stat-followers-link .profile-stat-value {
+        display: block !important;
+        height: auto;
+        font: normal 16px/19px Georgia, "Times New Roman", serif !important;
+        color: var(--t09-text) !important;
+        padding: 0 !important;
+    }
+    #injected-body #profile-stat-following-link .profile-stat-text,
+    #injected-body #profile-stat-followers-link .profile-stat-text {
+        display: block !important;
+        height: auto;
+        font: normal 11px/14px var(--t09-font) !important;
+        color: var(--t09-link) !important;
+        text-transform: lowercase !important;
+    }
+    /* Updates / Favorites rows */
+    #profile-nav #profile-stat-tweets-link,
+    #profile-nav #profile-stat-favorites-link {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px !important;
+        border-top: 1px solid var(--t09-border) !important;
+    }
+    #profile-nav #profile-stat-tweets-link {
+        grid-row: 2;
+    }
+    #profile-nav #profile-stat-favorites-link {
+        grid-row: 3;
+    }
+    #profile-nav #profile-stats > .profile-stat-active {
+        background: #fff !important;
+    }
+    #profile-nav #profile-stats > #profile-stat-tweets-link:hover,
+    #profile-nav #profile-stats > #profile-stat-favorites-link:hover {
+        background: rgba(255,255,255,.45) !important;
+    }
+    #profile-nav #profile-stats > .profile-stat-active:hover {
+        background: #fff !important;
+    }
+    #injected-body #profile-stat-tweets-link .profile-stat-text,
+    #injected-body #profile-stat-favorites-link .profile-stat-text,
+    #injected-body #profile-stat-tweets-link .profile-stat-value {
+        display: block !important;
+        height: auto;
+        font: bold 12px/30px var(--t09-font) !important;
+        color: var(--t09-text) !important;
+        text-transform: none !important;
+        padding: 0 !important;
+    }
+    #injected-body #profile-stat-favorites-link .profile-stat-value {
+        display: none !important;
+    }
+    #profile-nav #profile-stats > a:hover .profile-stat-text {
+        text-decoration: underline;
+    }
+    if t9words {
+        #injected-body #profile-stat-tweets-link .profile-stat-text,
+        #injected-body #profile-stat-favorites-link .profile-stat-text {
+            font-size: 0 !important;
+        }
+        #injected-body #profile-stat-tweets-link .profile-stat-text:after,
+        #injected-body #profile-stat-favorites-link .profile-stat-text:after {
+            font-size: 12px;
+        }
+        #injected-body #profile-stat-tweets-link .profile-stat-text:after {
+            content: "Updates";
+        }
+        #injected-body #profile-stat-favorites-link .profile-stat-text:after {
+            content: "Favorites";
+        }
+    }
+
+    /* sidebar 3: the 2009 "Following" box - a grid of avatars and "View all..."
+       OldTwitter only loads the people you follow who also follow this person
+       (up to 10), so those are the faces shown, and "View all..." opens that list. */
+    #injected-body #profile-friends-following {
+        position: absolute !important;
+        top: t9pBio + t9pStats;
+        left: 0;
+        right: 0;
+        width: auto !important;
+        height: t9pFriends;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 0 !important;
+        padding: 10px 14px !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-top: 1px solid var(--t09-border) !important;
+        border-bottom: 1px solid var(--t09-border) !important;
+        font-style: normal;
+    }
+    #injected-body #profile-friends-following[hidden] {
+        display: none !important;
+    }
+    #injected-body #profile-friends-following > br {
+        display: none;
+    }
+    #injected-body #profile-friends-following:before {
+        content: "Following";
+        order: 0;
+        display: block;
+        font: bold 12px/16px var(--t09-font);
+        color: var(--t09-text);
+        margin: 0 0 6px;
+    }
+    #injected-body #profile-info-text #profile-friends-div {
+        order: 1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        width: 100%;
+    }
+    #injected-body #profile-friends-div > a {
+        display: block;
+        line-height: 0;
+    }
+    #injected-body #profile-info-text .profile-friends-avatar {
+        width: 31px !important;
+        height: 31px !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        object-fit: cover;
+    }
+    #injected-body #profile-info-text #profile-friends-text {
+        order: 2;
+        display: block !important;
+        margin: 5px 0 0 !important;
+        font: normal 0/14px var(--t09-font) !important;
+        color: var(--t09-link) !important;
+        text-shadow: none !important;
+    }
+    #injected-body #profile-info-text #profile-friends-text:before {
+        content: none !important;
+    }
+    #injected-body #profile-info-text #profile-friends-text:after {
+        content: "View all...";
+        font-size: 11px;
+    }
+    #injected-body #profile-info-text #profile-friends-text:hover {
+        text-decoration: underline !important;
+    }
+    /* the "Following" box filled by the companion userscript
+       (twitter-2009-following-box.user.js) with the people this profile
+       really follows. When it is there, OldTwitter's own box is hidden. */
+    #injected-body #profile-info-text:has(#t9-following) #profile-friends-following {
+        display: none !important;
+    }
+    #injected-body #profile-info-text:has(> #t9-following):not(#t9-none) {
+        margin-bottom: s('calc(%s + var(--t9fh, 160px))', t9pStats) !important;
+    }
+    #injected-body #t9-following {
+        order: 99;
+        position: absolute;
+        top: t9pBio + t9pStats;
+        left: 0;
+        right: 0;
+        box-sizing: border-box;
+        padding: 10px 14px 12px;
+        border-top: 1px solid var(--t09-border);
+        border-bottom: 1px solid var(--t09-border);
+        font: normal 12px/16px var(--t09-font);
+        text-align: left;
+    }
+    #t9-following .t9-following-title {
+        font: bold 12px/16px var(--t09-font);
+        color: var(--t09-text);
+        margin: 0 0 6px;
+    }
+    #t9-following .t9-following-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    #t9-following .t9-following-grid > a {
+        display: block;
+        line-height: 0;
+    }
+    #t9-following .t9-following-grid img {
+        width: 31px;
+        height: 31px;
+        border: 0;
+        border-radius: 0;
+        object-fit: cover;
+        background: rgba(255,255,255,.4);
+    }
+    #injected-body #t9-following .t9-following-all {
+        display: inline-block;
+        margin-top: 5px;
+        font: normal 11px/14px var(--t09-font);
+        color: var(--t09-link) !important;
+    }
+    #injected-body #t9-following .t9-following-all:hover {
+        text-decoration: underline;
+    }
+    #private-profile-warn {
+        border-radius: 0 !important;
+        width: auto !important;
+    }
+
+    /* ---------- small bits ---------- */
+    .nav-count,
+    #follow-request-count {
+        border-radius: 3px !important;
+    }
+    #injected-body .tweet-header-name.user-verified:after,
+    #injected-body .user-verified:after {
+        border-radius: 50%;
+    }
+    .t-toast {
+        background: #fffde8 !important;
+        color: #333 !important;
+        border: 1px solid #e6db55 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    /* ---------- the twelve 2009 design themes ---------- */
+    if t9theme == theme1 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme1/bg.png");
+            --t09-repeat: repeat-x;
+            --t09-bg: #C0DEED;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: repeat-x !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #333333;
+                --t09-link: #0084B4;
+                --link-color: #0084B4 !important;
+                --t09-fill: #DDEEF6;
+                --t09-border: #C0DEED;
+            }
+        }
+    }
+    if t9theme == theme2 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme2/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #C6E2EE;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #663B12;
+                --t09-link: #1F98C7;
+                --link-color: #1F98C7 !important;
+                --t09-fill: #DAECF4;
+                --t09-border: #C6E2EE;
+            }
+        }
+    }
+    if t9theme == theme3 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme3/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #EDECE9;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #634047;
+                --t09-link: #088253;
+                --link-color: #088253 !important;
+                --t09-fill: #E3E2DE;
+                --t09-border: #D3D2CF;
+            }
+        }
+    }
+    if t9theme == theme4 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme4/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #0099B9;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #3C3940;
+                --t09-link: #0099B9;
+                --link-color: #0099B9 !important;
+                --t09-fill: #95E8EC;
+                --t09-border: #5ED4DC;
+            }
+        }
+    }
+    if t9theme == theme5 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme5/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #352726;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #3E4415;
+                --t09-link: #D02B55;
+                --link-color: #D02B55 !important;
+                --t09-fill: #99CC33;
+                --t09-border: #829D5E;
+            }
+        }
+    }
+    if t9theme == theme6 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme6/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #709397;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #333333;
+                --t09-link: #FF3300;
+                --link-color: #FF3300 !important;
+                --t09-fill: #A0C5C7;
+                --t09-border: #86A4A6;
+            }
+        }
+    }
+    if t9theme == theme7 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme7/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #EBEBEB;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #333333;
+                --t09-link: #990000;
+                --link-color: #990000 !important;
+                --t09-fill: #F3F3F3;
+                --t09-border: #DFDFDF;
+            }
+        }
+    }
+    if t9theme == theme8 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme8/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #8B542B;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #333333;
+                --t09-link: #9D582E;
+                --link-color: #9D582E !important;
+                --t09-fill: #EADEAA;
+                --t09-border: #D9B17E;
+            }
+        }
+    }
+    if t9theme == theme9 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme9/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #1A1B1F;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #666666;
+                --t09-link: #2FC2EF;
+                --link-color: #2FC2EF !important;
+                --t09-fill: #252429;
+                --t09-border: #181A1E;
+            }
+        }
+    }
+    if t9theme == theme10 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme10/bg.gif");
+            --t09-repeat: repeat;
+            --t09-bg: #642D8B;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #3D1957;
+                --t09-link: #FF0000;
+                --link-color: #FF0000 !important;
+                --t09-fill: #7AC3EE;
+                --t09-border: #65B0DA;
+            }
+        }
+    }
+    if t9theme == theme11 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme11/bg.gif");
+            --t09-repeat: repeat;
+            --t09-bg: #FF6699;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #362720;
+                --t09-link: #B40B43;
+                --link-color: #B40B43 !important;
+                --t09-fill: #E5507E;
+                --t09-border: #CC3366;
+            }
+        }
+    }
+    if t9theme == theme12 {
+        html body#injected-body {
+            --t09-bgimg: url("https://abs.twimg.com/images/themes/theme12/bg.gif");
+            --t09-repeat: no-repeat;
+            --t09-bg: #BADFCD;
+            background-image: var(--t09-bgimg) !important;
+            background-repeat: no-repeat !important;
+            background-position: top left !important;
+            background-attachment: fixed !important;
+            if t9colors {
+                --t09-text: #0C3E53;
+                --t09-link: #FF0000;
+                --link-color: #FF0000 !important;
+                --t09-fill: #FFF7CC;
+                --t09-border: #F2E195;
+            }
+        }
+    }
+}
